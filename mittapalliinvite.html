@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Warming Invitation - HariVillu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #FFE4E1, #F0F8FF, #E6E6FA);
+            padding: 15px;
+            text-align: center;
+            min-height: 100vh;
+        }
+        
+        .invitation {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 4px solid #FF6B6B;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        
+        .header {
+            color: #FF6B6B;
+            font-size: 24px;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .family-names {
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 18px;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+        
+        .details {
+            background: #F8F9FA;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 4px solid #4ECDC4;
+        }
+        
+        .detail-row {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        
+        .detail-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .detail-icon {
+            min-width: 40px;
+            font-size: 20px;
+            margin-right: 15px;
+            margin-top: 2px;
+        }
+        
+        .detail-content {
+            flex: 1;
+        }
+        
+        .detail-title {
+            color: #FF6B6B;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .detail-text {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+        
+        .map-link {
+            background: #4ECDC4;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px 5px;
+            font-weight: bold;
+            font-size: 14px;
+            width: 90%;
+            max-width: 280px;
+        }
+        
+        .video-container {
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: #000;
+            width: 100%;
+        }
+        
+        .video-title {
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            color: white;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .video-thumbnail {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            cursor: pointer;
+            display: block;
+        }
+        
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 0, 0, 0.8);
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+        }
+        
+        .thumbnail-container {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            cursor: pointer;
+        }
+        
+        .youtube-embed {
+            width: 100%;
+            height: 280px;
+            border: none;
+            border-radius: 0;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Mobile-first responsive design */
+        @media (min-width: 768px) {
+            body {
+                padding: 30px;
+            }
+            
+            .invitation {
+                padding: 40px 30px;
+                max-width: 650px;
+            }
+            
+            .header {
+                font-size: 28px;
+            }
+            
+            .video-thumbnail {
+                height: 350px;
+            }
+            
+            .youtube-embed {
+                height: 450px;
+            }
+            
+            .map-link {
+                width: auto;
+                margin: 10px;
+            }
+            
+            .detail-row {
+                margin-bottom: 20px;
+            }
+            
+            .play-overlay {
+                width: 80px;
+                height: 80px;
+                font-size: 28px;
+            }
+        }
+        
+        /* Large screens */
+        @media (min-width: 1024px) {
+            .invitation {
+                max-width: 700px;
+            }
+            
+            .video-thumbnail {
+                height: 400px;
+            }
+            
+            .youtube-embed {
+                height: 500px;
+            }
+        }
+        
+        /* Very small devices */
+        @media (max-width: 360px) {
+            .invitation {
+                padding: 15px 10px;
+            }
+            
+            .header {
+                font-size: 20px;
+            }
+            
+            .family-names {
+                font-size: 16px;
+            }
+            
+            .video-thumbnail {
+                height: 200px;
+            }
+            
+            .youtube-embed {
+                height: 240px;
+            }
+            
+            .detail-icon {
+                min-width: 35px;
+                margin-right: 12px;
+            }
+            
+            .detail-title {
+                font-size: 15px;
+            }
+            
+            .detail-text {
+                font-size: 14px;
+            }
+            
+            .play-overlay {
+                width: 60px;
+                height: 60px;
+                font-size: 20px;
+            }
+        }
+        
+        /* Touch-friendly buttons */
+        .map-link:active {
+            transform: scale(0.98);
+        }
+        
+        /* Better spacing for mobile */
+        .spacer {
+            height: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="invitation">
+        <div class="header">🏠 ✨ Griha Pravesh ✨ 🏠</div>
+        <div style="color: #666; margin-bottom: 20px; font-size: 16px;">House Warming Ceremony</div>
+        
+        <div style="color: #555; margin-bottom: 20px; line-height: 1.5; font-size: 15px;">
+            With the divine blessings of the Almighty 🙏 and hearts overflowing with joy, 
+            we cordially invite you to grace our new home with your loving presence and blessings.
+        </div>
+
+        <div class="family-names">
+            🌟 The Mittapalli Family 🌟<br>
+            <div class="spacer"></div>
+            💫 Hari Krishna Reddy Mittapalli<br>
+            💫 Vishnu Priya Reddy Gundala<br>
+            💫 HaVisha Reddy Mittapalli 👨‍👩‍👧
+        </div>
+
+        <!-- YouTube Video Section - Wider Version -->
+        <div class="video-container">
+            <div class="video-title">🎥 Welcome to HariVillu</div>
+            
+            <div class="thumbnail-container" id="thumbnailContainer">
+                <img src="https://img.youtube.com/vi/LrBSUHFkR0s/maxresdefault.jpg" 
+                     alt="Click to watch Home Tour Video" 
+                     class="video-thumbnail"
+                     id="videoThumbnail"
+                     onerror="this.src='https://img.youtube.com/vi/LrBSUHFkR0s/hqdefault.jpg'">
+                <div class="play-overlay" id="playButton">▶</div>
+            </div>
+            
+            <iframe id="videoPlayer" 
+                    class="youtube-embed hidden"
+                    src="https://www.youtube.com/embed/LrBSUHFkR0s?enablejsapi=1" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- Properly Aligned Details Section -->
+        <div class="details">
+            <div class="detail-row">
+                <div class="detail-icon">📅</div>
+                <div class="detail-content">
+                    <div class="detail-title">Date</div>
+                    <div class="detail-text">Thursday, October 23rd, 2025</div>
+                </div>
+            </div>
+            
+            <div class="detail-row">
+                <div class="detail-icon">⏰</div>
+                <div class="detail-content">
+                    <div class="detail-title">Time</div>
+                    <div class="detail-text">6:30 PM onwards</div>
+                </div>
+            </div>
+            
+            <div class="detail-row">
+                <div class="detail-icon">📍</div>
+                <div class="detail-content">
+                    <div class="detail-title">Venue</div>
+                    <div class="detail-text">
+                        14497 Jemison St,<br>
+                        Celina, TX 75009 🏡
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="https://maps.google.com/?q=14497+Jemison+St,+Celina,+TX+75009" 
+           class="map-link" 
+           target="_blank">
+           🗺️ Get Directions to HariVillu
+        </a>
+
+        <div style="margin-top: 25px; color: #666; line-height: 1.5; font-size: 14px;">
+            <em>Your presence will be our greatest blessing and will fill our home with love, joy, and positive energy! ✨🌈</em>
+            <div class="spacer"></div>
+            <strong>The ceremony will be followed by dinner. 🍽️🎊</strong>
+            <div class="spacer"></div>
+            <span style="color: #FF6B6B; font-weight: bold;">We look forward to welcoming you to our new home! 🎉🤗</span>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('thumbnailContainer').addEventListener('click', function() {
+            var thumbnail = document.getElementById('videoThumbnail');
+            var playButton = document.getElementById('playButton');
+            var videoPlayer = document.getElementById('videoPlayer');
+            
+            thumbnail.style.display = 'none';
+            playButton.style.display = 'none';
+            videoPlayer.classList.remove('hidden');
+            videoPlayer.src += "&autoplay=1";
+        });
+        
+        // Better touch handling for mobile
+        document.addEventListener('touchstart', function() {}, {passive: true});
+    </script>
+</body>
+</html>
